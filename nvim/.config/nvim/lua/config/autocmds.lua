@@ -35,3 +35,14 @@ autocmd("FileType", {
     vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = event.buf, silent = true, desc = "Close window" })
   end,
 })
+
+-- Enable soft word-wrapping only for Markdown files (handles window-local wrap across buffer switches)
+autocmd({ "FileType", "BufWinEnter" }, {
+  group = augroup("core_markdown_wrap", { clear = true }),
+  callback = function(event)
+    local is_markdown = vim.bo[event.buf].filetype == "markdown"
+    vim.opt_local.wrap = is_markdown
+    vim.opt_local.linebreak = is_markdown
+    vim.opt_local.breakindent = is_markdown
+  end,
+})
