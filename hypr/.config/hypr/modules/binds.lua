@@ -66,7 +66,7 @@ end)
 
 -- Single-window group toggle, lock, and moving windows into/out of groups
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
-hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.lock_active())
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.lock())
 hl.bind(mainMod .. " + ALT + h", hl.dsp.group.move_window({ direction = "left" }))
 hl.bind(mainMod .. " + ALT + l", hl.dsp.group.move_window({ direction = "right" }))
 hl.bind(mainMod .. " + ALT + k", hl.dsp.group.move_window({ direction = "up" }))
