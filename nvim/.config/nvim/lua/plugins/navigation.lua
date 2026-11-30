@@ -71,6 +71,10 @@ return {
 				"markdown_inline",
 				"bash",
 				"json",
+				"go",
+				"gomod",
+				"gowork",
+				"gosum",
 			})
 
 			vim.api.nvim_create_autocmd("FileType", {

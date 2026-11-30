@@ -45,6 +45,7 @@ return {
     opts = {
       ensure_installed = {
         "lua_ls",
+        "gopls",
       },
       -- Automatically call vim.lsp.enable() for every LSP server installed via Mason
       automatic_enable = true,
@@ -67,6 +68,21 @@ return {
               checkThirdParty = false,
             },
             telemetry = { enable = false },
+          },
+        },
+      })
+
+      -- Go LSP overrides
+      vim.lsp.config("gopls", {
+        settings = {
+          gopls = {
+            completeUnimported = true,
+            usePlaceholders = true,
+            gofumpt = true,
+            staticcheck = true,
+            analyses = {
+              unusedparams = true,
+            },
           },
         },
       })
