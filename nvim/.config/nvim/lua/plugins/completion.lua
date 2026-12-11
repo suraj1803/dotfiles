@@ -18,6 +18,9 @@ return {
           auto_show_delay_ms = 200,
         },
       },
+      signature = {
+        enabled = true,
+      },
       sources = {
         default = { "lsp", "path", "snippets", "buffer" },
         per_filetype = {

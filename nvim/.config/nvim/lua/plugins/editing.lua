@@ -13,4 +13,22 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     opts = {},
   },
+
+  -- Surround editing (uses gs* prefix to avoid conflicting with flash.nvim on s)
+  {
+    "echasnovski/mini.surround",
+    version = false,
+    event = "VeryLazy",
+    opts = {
+      mappings = {
+        add = "gsa",
+        delete = "gsd",
+        find = "gsf",
+        find_left = "gsF",
+        highlight = "gsh",
+        replace = "gsr",
+        update_n_lines = "gsn",
+      },
+    },
+  },
 }

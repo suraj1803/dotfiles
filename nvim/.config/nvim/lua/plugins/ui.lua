@@ -49,4 +49,32 @@ return {
       scope = { enabled = false },
     },
   },
+
+  -- Keybinding popup helper
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      delay = 300,
+      spec = {
+        { "<leader>b", group = "Buffers" },
+        { "<leader>c", group = "Code" },
+        { "<leader>f", group = "Find" },
+        { "<leader>h", group = "Git Hunks" },
+        { "<leader>s", group = "Splits" },
+        { "<leader>t", group = "Tabs" },
+        { "<leader>u", group = "UI / Toggle" },
+        { "<leader>x", group = "Diagnostics / Trouble" },
+      },
+    },
+    keys = {
+      {
+        "<leader>?",
+        function()
+          require("which-key").show({ global = false })
+        end,
+        desc = "Buffer local keymaps (which-key)",
+      },
+    },
+  },
 }
