@@ -75,6 +75,19 @@ return {
 				"gomod",
 				"gowork",
 				"gosum",
+				"rust",
+				"toml",
+				"javascript",
+				"typescript",
+				"tsx",
+				"html",
+				"css",
+				"scss",
+				"yaml",
+				"c",
+				"cpp",
+				"cmake",
+				"make",
 			})
 
 			vim.api.nvim_create_autocmd("FileType", {

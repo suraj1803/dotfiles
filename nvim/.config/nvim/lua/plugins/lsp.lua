@@ -29,6 +29,8 @@ return {
     opts = {
       ensure_installed = {
         "stylua",
+        "prettierd",
+        "clang-format",
       },
     },
   },
@@ -46,6 +48,14 @@ return {
       ensure_installed = {
         "lua_ls",
         "gopls",
+        "rust_analyzer",
+        "vtsls",
+        "eslint",
+        "tailwindcss",
+        "html",
+        "cssls",
+        "jsonls",
+        "clangd",
       },
       -- Automatically call vim.lsp.enable() for every LSP server installed via Mason
       automatic_enable = true,
@@ -87,6 +97,56 @@ return {
         },
       })
 
+      -- Rust LSP overrides
+      vim.lsp.config("rust_analyzer", {
+        settings = {
+          ["rust-analyzer"] = {
+            cargo = {
+              allFeatures = true,
+            },
+            check = {
+              command = "clippy",
+            },
+            procMacro = {
+              enable = true,
+            },
+          },
+        },
+      })
+
+      -- TypeScript / JavaScript / React / Next.js / Electron LSP overrides
+      vim.lsp.config("vtsls", {
+        settings = {
+          vtsls = {
+            autoUseWorkspaceTsdk = true,
+          },
+          typescript = {
+            updateImportsOnFileMove = { enabled = "always" },
+            suggest = {
+              completeFunctionCalls = true,
+            },
+          },
+          javascript = {
+            updateImportsOnFileMove = { enabled = "always" },
+            suggest = {
+              completeFunctionCalls = true,
+            },
+          },
+        },
+      })
+
+      -- C / C++ LSP overrides
+      vim.lsp.config("clangd", {
+        cmd = {
+          "clangd",
+          "--background-index",
+          "--clang-tidy",
+          "--header-insertion=iwyu",
+          "--completion-style=detailed",
+          "--function-arg-placeholders",
+        },
+      })
+
       -- Diagnostics presentation
       vim.diagnostic.config({
         severity_sort = true,
@@ -117,6 +177,11 @@ return {
       })
 
       require("mason-lspconfig").setup(opts)
+
+      -- Enable rust_analyzer immediately when provided by rustup/PATH
+      if vim.fn.executable("rust-analyzer") == 1 then
+        vim.lsp.enable("rust_analyzer")
+      end
     end,
   },
 }

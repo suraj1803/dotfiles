@@ -6,4 +6,11 @@ return {
     event = "InsertEnter",
     opts = {},
   },
+
+  -- Auto-close and auto-rename JSX/TSX/HTML tags
+  {
+    "windwp/nvim-ts-autotag",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
+  },
 }

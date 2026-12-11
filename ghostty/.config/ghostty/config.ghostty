@@ -1,114 +1,42 @@
-# ==========================================================================
-# GHOSTTY 1.4 — Productive Wayland Configuration
-# Reload live anytime with: Ctrl + Shift + ,
-# ==========================================================================
+# Dynamic theme colors
+config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
-# ==================== TYPOGRAPHY ====================
-
+# Font
 font-family = "Hack Nerd Font Mono"
-font-size = 15
-font-thicken = false
-minimum-contrast = 1.1
+font-style = Regular
+font-size = 16
 
-# ==================== BUILT-IN DARK THEME & GLASS ====================
-# Swap effortlessly between Ghostty's best dark-obsidian built-in themes:
-#   Cursor Dark | Vesper | GitHub Dark Default | Carbonfox | Vercel | Oxocarbon
-theme = TokyoNight
-
-background = #000000
-background-opacity = 0.7
-background-blur = true
-
-# # Subtle dim & crisp divider for inactive Ghostty splits
-# unfocused-split-opacity = 0.78
-# split-divider-color = #242b38
-#
-# # ==================== WINDOW & LAYOUT ====================
-#
-gtk-titlebar = false
-window-decoration = none
-window-padding-x = 4
-window-padding-y = 4
+# Window
+window-theme = ghostty
+window-padding-x = 0
+window-padding-y = 0
 window-padding-balance = true
-window-padding-color = extend
-window-vsync = true
-window-inherit-working-directory = true
-split-inherit-working-directory = true
-window-inherit-font-size = true
-window-save-state = always
-confirm-close-surface = false
+confirm-close-surface=false
 resize-overlay = never
-#
-# # ==================== SHELL INTEGRATION & SSH ====================
-# # ssh-terminfo + ssh-env automatically fix remote SSH 'xterm-ghostty unknown'
-# # errors without downgrading your local TERM capabilities.
-shell-integration = detect
-shell-integration-features = cursor,sudo,title,path,ssh-env,ssh-terminfo
-#
-# # ==================== CURSOR, MOUSE & LINKS ====================
-#
-cursor-style = block
+gtk-toolbar-style = flat
+
+# Cursor styling
+cursor-style = "block"
 cursor-style-blink = false
-cursor-click-to-move = true
-mouse-hide-while-typing = true
-mouse-scroll-multiplier = precision:1,discrete:3
-link-url = true
-link-previews = true
-#
-# # ==================== CLIPBOARD & SCROLLBACK ====================
-#
-# # Selecting text automatically copies to Wayland clipboard (+ cliphist)
-copy-on-select = clipboard
-clipboard-read = allow
-clipboard-write = allow
-clipboard-trim-trailing-spaces = true
-clipboard-paste-protection = true
-clipboard-paste-bracketed-safe = true
-#
-# # ~50 MB compressed scrollback buffer
-# scrollback-limit = 50000000
-#
-# # ==================== LONG-COMMAND NOTIFICATIONS ====================
-# # Sends a Dunst desktop notification if a command taking >10s finishes
-# # while you are on another workspace or window.
-# notify-on-command-finish = unfocused
-# notify-on-command-finish-action = no-bell,notify
-# notify-on-command-finish-after = 10s
-# bell-features = no-system,no-audio,attention
-#
-# # ==================== DROP-DOWN QUICK TERMINAL ====================
-#
-quick-terminal-position = top
-quick-terminal-screen = main
-quick-terminal-animation-duration = 0.15
-quick-terminal-autohide = true
-#
-# # ==================== PRODUCTIVITY KEYBINDINGS ====================
-#
-# # Config & inspection
-# keybind = ctrl+shift+comma=reload_config
-# keybind = ctrl+shift+p=write_screen_file:open,plain
-#
-# # Splits (create, navigate with Alt + h/j/k/l, resize, zoom like Tmux)
-# keybind = ctrl+shift+\=new_split:right
-# keybind = ctrl+shift+minus=new_split:down
-# keybind = alt+h=goto_split:left
-# keybind = alt+j=goto_split:down
-# keybind = alt+k=goto_split:up
-# keybind = alt+l=goto_split:right
-# keybind = ctrl+shift+z=toggle_split_zoom
-# keybind = ctrl+shift+equal=equalize_splits
-#
-# # Tabs & visual tab overview
-# keybind = ctrl+shift+t=new_tab
-# keybind = ctrl+shift+w=close_surface
-# keybind = ctrl+shift+a=toggle_tab_overview
-# keybind = alt+1=goto_tab:1
-# keybind = alt+2=goto_tab:2
-# keybind = alt+3=goto_tab:3
-# keybind = alt+4=goto_tab:4
-# keybind = alt+5=goto_tab:5
-#
-# # Jump directly between shell command prompts (OSC-133)
-# keybind = ctrl+shift+up=jump_to_prompt:-1
-# keybind = ctrl+shift+down=jump_to_prompt:1
+
+# Cursor styling + SSH session terminfo
+# (all shell integration options must be passed together)
+shell-integration-features = no-cursor,ssh-env
+
+# Keyboard bindings
+keybind = shift+insert=paste_from_clipboard
+keybind = control+insert=copy_to_clipboard
+# Send Shift+Enter as CSI-u so TUIs can distinguish it from Enter.
+keybind = shift+enter=csi:13;2u
+# Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
+keybind = alt+shift+enter=csi:13;4u
+keybind = super+control+shift+alt+arrow_down=resize_split:down,100
+keybind = super+control+shift+alt+arrow_up=resize_split:up,100
+keybind = super+control+shift+alt+arrow_left=resize_split:left,100
+keybind = super+control+shift+alt+arrow_right=resize_split:right,100
+
+# Slowdown mouse scrolling
+mouse-scroll-multiplier = 0.95
+
+# Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
+async-backend = epoll
